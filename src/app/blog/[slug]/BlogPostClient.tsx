@@ -16,6 +16,7 @@ const CATEGORY_GRADIENTS: Record<string, string> = {
 interface Props {
   post: BlogPost;
   related: BlogPost[];
+  relatedServices: { slug: string; title: string; icon: string }[];
 }
 
 function formatInline(text: string) {
@@ -103,7 +104,7 @@ function renderContent(content: string) {
   return wrapped;
 }
 
-export default function BlogPostClient({ post, related }: Props) {
+export default function BlogPostClient({ post, related, relatedServices }: Props) {
   const accentColor = getCategoryColor(post.category);
   const gradient = CATEGORY_GRADIENTS[post.category] ?? CATEGORY_GRADIENTS.Technology;
 
@@ -219,6 +220,22 @@ export default function BlogPostClient({ post, related }: Props) {
               </a>
               <Link href="/calculator" className={styles.sideCtaLink}>Or calculate cost →</Link>
             </div>
+
+            {/* Related services */}
+            {relatedServices.length > 0 && (
+              <div className={styles.sideCard}>
+                <h3 className={styles.sideCardTitle}>Related Services</h3>
+                <ul className={styles.sideServiceList}>
+                  {relatedServices.map((s) => (
+                    <li key={s.slug}>
+                      <Link href={`/services/${s.slug}`} className={styles.sideServiceLink}>
+                        <span aria-hidden="true">{s.icon}</span> {s.title} →
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
 
             {/* Tags */}
             <div className={styles.sideCard}>

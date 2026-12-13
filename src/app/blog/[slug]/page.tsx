@@ -2,6 +2,7 @@ import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { blogPosts, getBlogPost, getCategoryColor } from '@/lib/blogData';
+import { services } from '@/lib/servicesData';
 import BlogPostClient from './BlogPostClient';
 
 interface PageProps {
@@ -53,6 +54,10 @@ export default async function BlogPostPage({ params }: PageProps) {
   if (!post) notFound();
 
   const related = blogPosts.filter((p) => p.slug !== slug && p.category === post.category).slice(0, 2);
+
+  const relatedServices = services
+    .filter((s) => s.relatedBlogSlugs.includes(slug))
+    .map((s) => ({ slug: s.slug, title: s.title, icon: s.icon }));
 
   let publishedIso = '2026-09-12T09:00:00+05:30';
   try {
@@ -132,7 +137,7 @@ export default async function BlogPostPage({ params }: PageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
       />
-      <BlogPostClient post={post} related={related} />
+      <BlogPostClient post={post} related={related} relatedServices={relatedServices} />
     </>
   );
 }

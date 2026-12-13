@@ -3,6 +3,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { LocalityData } from '@/lib/locationsData';
+import { serviceCards } from '@/lib/servicesData';
 import ContactModal from '@/components/ContactModal';
 import styles from './location.module.css';
 
@@ -477,6 +478,32 @@ export default function LocationDetailClient({
                 </div>
               );
             })}
+          </div>
+        </div>
+      </section>
+
+      {/* ── Internal Cross-Linking: Services ── */}
+      <section className={styles.nearbySection}>
+        <div className={styles.container}>
+          <div className={styles.sectionHeader}>
+            <span className={styles.sectionBadge}>OUR SERVICES</span>
+            <h3 className={styles.sectionTitle}>
+              Construction Services in {location.name}
+            </h3>
+          </div>
+
+          <div className={styles.nearbyGrid}>
+            {serviceCards.map((service) => (
+              <Link
+                key={service.slug}
+                href={`/services/${service.slug}`}
+                className={styles.nearbyCard}
+              >
+                <div className={styles.nearbyName}>{service.icon} {service.title}</div>
+                <div className={styles.nearbyTagline}>{service.description}</div>
+                <div className={styles.nearbyRate}>View service →</div>
+              </Link>
+            ))}
           </div>
         </div>
       </section>

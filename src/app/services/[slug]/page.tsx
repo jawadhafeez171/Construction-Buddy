@@ -1,6 +1,8 @@
 import { notFound } from 'next/navigation';
 import type { Metadata } from 'next';
-import { services, getService } from '@/lib/servicesData';
+import { services, serviceCards, getService } from '@/lib/servicesData';
+import { blogPosts } from '@/lib/blogData';
+import { getAllLocations } from '@/lib/locationsData';
 import ServiceDetailClient from './ServiceDetailClient';
 
 interface PageProps {
@@ -17,14 +19,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   if (!service) return { title: 'Service Not Found' };
   
   return {
-    title: `${service.title} - Bengaluru Building Services`,
-    description: service.description,
+    title: service.seoTitle,
+    description: service.metaDescription,
     openGraph: {
       siteName: 'Construction Buddy',
       locale: 'en_IN',
       type: 'website',
-      title: `${service.title} - Bengaluru Building Services | Construction Buddy`,
-      description: service.description,
+      title: `${service.seoTitle} | Construction Buddy`,
+      description: service.metaDescription,
       url: `/services/${slug}`,
       images: [
         {
@@ -46,8 +48,21 @@ export default async function ServiceDetailPage({ params }: PageProps) {
   const service = getService(slug);
   if (!service) notFound();
 
-  // Pick other services as related
-  const related = services.filter((s) => s.slug !== slug).slice(0, 3);
+  const related = service.relatedServices
+    .map((relatedSlug) => serviceCards.find((s) => s.slug === relatedSlug))
+    .filter((s) => s !== undefined);
+
+  const relatedPosts = service.relatedBlogSlugs
+    .map((postSlug) => blogPosts.find((p) => p.slug === postSlug))
+    .filter((p) => p !== undefined)
+    .map((p) => ({ slug: p.slug, title: p.title, readTime: p.readTime }));
+
+  // Spread all localities across the service pages so every area page gets
+  // contextual links: service N links to every Nth locality.
+  const serviceIndex = services.findIndex((s) => s.slug === slug);
+  const areas = getAllLocations()
+    .filter((_, i) => i % services.length === serviceIndex)
+    .map((loc) => ({ slug: loc.slug, name: loc.name }));
 
   const breadcrumbSchema = {
     '@context': 'https://schema.org',
@@ -91,7 +106,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
     '@context': 'https://schema.org',
     '@type': 'Service',
     name: service.title,
-    description: service.description,
+    description: service.metaDescription,
     provider: {
       '@type': 'GeneralContractor',
       name: 'Construction Buddy',
@@ -131,7 +146,7 @@ export default async function ServiceDetailPage({ params }: PageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
       />
-      <ServiceDetailClient service={service} related={related} />
+      <ServiceDetailClient service={service} related={related} relatedPosts={relatedPosts} areas={areas} />
     </>
   );
 }

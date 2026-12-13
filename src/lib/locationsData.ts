@@ -1448,7 +1448,14 @@ export function getLocationsByZone(zoneSlug: string): LocalityData[] {
 export function getNearbyLocations(slug: string, count = 4): LocalityData[] {
   const current = getLocationBySlug(slug);
   if (!current) return allLocations.slice(0, count);
-  return allLocations
-    .filter((loc) => loc.zoneSlug === current.zoneSlug && loc.slug !== current.slug)
-    .slice(0, count);
+  // Take the localities that follow this one in its zone (wrapping around),
+  // so every locality is linked from its neighbours rather than only the
+  // first few in each zone being linked from everywhere.
+  const zone = allLocations.filter((loc) => loc.zoneSlug === current.zoneSlug);
+  const index = zone.findIndex((loc) => loc.slug === slug);
+  const nearby: LocalityData[] = [];
+  for (let step = 1; step < zone.length && nearby.length < count; step++) {
+    nearby.push(zone[(index + step) % zone.length]);
+  }
+  return nearby;
 }

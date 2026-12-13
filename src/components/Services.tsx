@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { services } from '@/lib/servicesData';
+import { serviceCards as services } from '@/lib/servicesData';
 import styles from './Services.module.css';
 
 // Only show the 3 primary services on the homepage

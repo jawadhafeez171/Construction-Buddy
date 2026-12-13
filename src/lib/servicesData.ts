@@ -1,3 +1,5 @@
+import { serviceContent, type ServiceContent } from './serviceContent';
+
 export interface ServiceProcessStep {
   title: string;
   desc: string;
@@ -8,7 +10,8 @@ export interface ServiceFAQ {
   answer: string;
 }
 
-export interface Service {
+/** Card-level service data: small enough to ship to client components. */
+export interface ServiceCard {
   slug: string;
   title: string;
   description: string;
@@ -21,7 +24,10 @@ export interface Service {
   faqs: ServiceFAQ[];
 }
 
-export const services: Service[] = [
+export type Service = ServiceCard & Omit<ServiceContent, 'extraFaqs'>;
+
+/** Use in client components (e.g. home page cards); excludes long-form page content. */
+export const serviceCards: ServiceCard[] = [
   {
     slug: 'architectural-structural-drawings',
     title: 'Architectural & Structural Drawings',
@@ -248,6 +254,14 @@ export const services: Service[] = [
     ]
   }
 ];
+
+/** Full service pages, including long-form content. Server components only. */
+export const services: Service[] = serviceCards.map((base) => {
+  const content = serviceContent[base.slug];
+  if (!content) throw new Error(`Missing serviceContent for "${base.slug}"`);
+  const { extraFaqs, ...rest } = content;
+  return { ...base, ...rest, faqs: [...base.faqs, ...extraFaqs] };
+});
 
 export function getService(slug: string): Service | undefined {
   return services.find((service) => service.slug === slug);

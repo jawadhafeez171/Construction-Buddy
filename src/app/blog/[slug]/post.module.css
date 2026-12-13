@@ -596,3 +596,25 @@
     align-items: flex-start;
   }
 }
+
+/* Related services (sidebar) */
+.sideServiceList {
+  list-style: none;
+  display: grid;
+  gap: 0.6rem;
+}
+
+.sideServiceLink {
+  display: block;
+  padding: 0.6rem 0.8rem;
+  border-radius: 10px;
+  background: #f1f5f9;
+  color: #1B4D8E;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-decoration: none;
+}
+
+.sideServiceLink:hover {
+  color: #C8860A;
+}

@@ -660,6 +660,210 @@
   color: #C8860A;
 }
 
+/* ── Long-form content ── */
+.longPara + .longPara {
+  margin-top: 1rem;
+}
+
+.longList {
+  margin-top: 1rem;
+  padding-left: 1.25rem;
+  display: grid;
+  gap: 0.6rem;
+  color: #475569;
+  font-size: 1rem;
+  line-height: 1.6;
+  list-style: none;
+}
+
+.longList li {
+  position: relative;
+}
+
+.longList li::before {
+  content: '◆';
+  position: absolute;
+  left: -1.25rem;
+  top: 0.15rem;
+  font-size: 0.7rem;
+  color: #C8860A;
+}
+
+.stepDescHidden {
+  display: none;
+}
+
+/* ── Pricing table ── */
+.priceTableWrap {
+  margin-top: 1.5rem;
+  overflow-x: auto;
+  border: 1px solid rgba(20, 34, 32, 0.08);
+  border-radius: 12px;
+}
+
+.priceTable {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  color: #334155;
+}
+
+.priceTable th,
+.priceTable td {
+  padding: 0.85rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid rgba(20, 34, 32, 0.06);
+  vertical-align: top;
+}
+
+.priceTable thead th {
+  background: #0c1724;
+  color: #ffffff;
+  font-weight: 600;
+  font-size: 0.85rem;
+  letter-spacing: 0.02em;
+}
+
+.priceTable tbody th {
+  font-weight: 700;
+  color: #0c1724;
+  white-space: nowrap;
+}
+
+.priceTable tbody tr:last-child th,
+.priceTable tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.priceCell {
+  font-weight: 700;
+  color: #1B4D8E;
+  white-space: nowrap;
+}
+
+.priceFootnote {
+  margin-top: 1rem;
+  font-size: 0.85rem;
+  color: #64748b;
+  line-height: 1.5;
+}
+
+.inlineLinks {
+  margin-top: 1.25rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.25rem;
+}
+
+.inlineLinks a {
+  font-weight: 700;
+  color: #1B4D8E;
+}
+
+.inlineLinks a:hover {
+  color: #C8860A;
+}
+
+.projectTitle {
+  font-size: 1rem;
+  font-weight: 700;
+  color: #0c1724;
+}
+
+.projectMeta {
+  font-size: 0.85rem;
+  color: #C8860A;
+  margin: 0.2rem 0 0.5rem;
+}
+
+/* ── Further reading & areas ── */
+.linksSection {
+  padding: 4rem 0 0;
+}
+
+.linksGrid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2rem;
+}
+
+.linksBlock {
+  background: #ffffff;
+  padding: 2rem;
+  border-radius: 16px;
+  border: 1px solid rgba(20, 34, 32, 0.05);
+  box-shadow: 0 4px 20px rgba(13, 31, 60, 0.02);
+}
+
+.linksTitle {
+  font-family: var(--font-display), serif;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #0c1724;
+  margin-bottom: 1rem;
+}
+
+.linksIntro {
+  font-size: 0.95rem;
+  color: #64748b;
+  margin-bottom: 1rem;
+}
+
+.linksList {
+  list-style: none;
+  display: grid;
+  gap: 0.9rem;
+}
+
+.linksList a {
+  font-weight: 600;
+  color: #1B4D8E;
+  line-height: 1.4;
+}
+
+.linksList a:hover,
+.areaList a:hover,
+.linksAll:hover {
+  color: #C8860A;
+}
+
+.linksMeta {
+  display: block;
+  font-size: 0.8rem;
+  color: #94a3b8;
+  margin-top: 0.15rem;
+}
+
+.areaList {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.areaList a {
+  display: inline-block;
+  padding: 0.4rem 0.8rem;
+  border-radius: 999px;
+  background: #f1f5f9;
+  color: #1B4D8E;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.linksAll {
+  display: inline-block;
+  margin-top: 1.25rem;
+  font-weight: 700;
+  color: #1B4D8E;
+}
+
+@media (max-width: 768px) {
+  .linksGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
 /* ── Responsive Details ── */
 @media (max-width: 1024px) {
   .headerGrid {

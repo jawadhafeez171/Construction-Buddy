@@ -2,16 +2,18 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { Service } from '@/lib/servicesData';
+import type { Service, ServiceCard } from '@/lib/servicesData';
 import ContactModal from '@/components/ContactModal';
 import styles from './service.module.css';
 
 interface ServiceDetailClientProps {
   service: Service;
-  related: Service[];
+  related: ServiceCard[];
+  relatedPosts: { slug: string; title: string; readTime: string }[];
+  areas: { slug: string; name: string }[];
 }
 
-export default function ServiceDetailClient({ service, related }: ServiceDetailClientProps) {
+export default function ServiceDetailClient({ service, related, relatedPosts, areas }: ServiceDetailClientProps) {
   const [activeStep, setActiveStep] = useState(0);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -77,6 +79,58 @@ export default function ServiceDetailClient({ service, related }: ServiceDetailC
                 <p className={styles.fullDescription}>{service.fullDescription}</p>
               </div>
 
+              {/* Long-form sections */}
+              {service.sections.map((section) => (
+                <div key={section.heading} className={styles.contentBlock}>
+                  <h2 className={styles.sectionHeading}>{section.heading}</h2>
+                  {section.paragraphs.map((para, idx) => (
+                    <p key={idx} className={`${styles.fullDescription} ${styles.longPara}`}>{para}</p>
+                  ))}
+                  {section.bullets && (
+                    <ul className={styles.longList}>
+                      {section.bullets.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              ))}
+
+              {/* Pricing */}
+              {service.pricing && (
+                <div className={styles.contentBlock}>
+                  <h2 className={styles.sectionHeading}>{service.pricing.heading}</h2>
+                  <p className={`${styles.fullDescription} ${styles.longPara}`}>{service.pricing.intro}</p>
+                  <div className={styles.priceTableWrap}>
+                    <table className={styles.priceTable}>
+                      <thead>
+                        <tr>
+                          <th scope="col">Package</th>
+                          <th scope="col">Rate per sqft</th>
+                          <th scope="col">Best for</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        {service.pricing.rows.map((row) => (
+                          <tr key={row.label}>
+                            <th scope="row">{row.label}</th>
+                            <td className={styles.priceCell}>{row.price}</td>
+                            <td>{row.note}</td>
+                          </tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                  {service.pricing.footnote && (
+                    <p className={styles.priceFootnote}>{service.pricing.footnote}</p>
+                  )}
+                  <div className={styles.inlineLinks}>
+                    <Link href="/calculator">Estimate your cost →</Link>
+                    <Link href="/compare-packages">Compare all 7 packages →</Link>
+                  </div>
+                </div>
+              )}
+
               {/* Key Features */}
               <div className={styles.contentBlock}>
                 <h2 className={styles.sectionHeading}>What We Deliver</h2>
@@ -102,6 +156,24 @@ export default function ServiceDetailClient({ service, related }: ServiceDetailC
                   ))}
                 </div>
               </div>
+
+              {/* Completed projects (only rendered when real projects are added) */}
+              {service.projects.length > 0 && (
+                <div className={styles.contentBlock}>
+                  <h2 className={styles.sectionHeading}>Recent Projects</h2>
+                  <div className={styles.featuresGrid}>
+                    {service.projects.map((project) => (
+                      <div key={project.title} className={styles.featureCard}>
+                        <div>
+                          <h3 className={styles.projectTitle}>{project.title}</h3>
+                          <p className={styles.projectMeta}>{project.location}</p>
+                          <p className={styles.featureText}>{project.summary}</p>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
 
             {/* ── Right Column: Interactive Process & CTA Sidebar ── */}
@@ -128,9 +200,8 @@ export default function ServiceDetailClient({ service, related }: ServiceDetailC
                           </div>
                           <div className={styles.stepContent}>
                             <h4 className={styles.stepTitle}>{step.title}</h4>
-                            {isActive && (
-                              <p className={styles.stepDesc}>{step.desc}</p>
-                            )}
+                            {/* All steps stay in the HTML so the full process is readable to search engines */}
+                            <p className={isActive ? styles.stepDesc : styles.stepDescHidden}>{step.desc}</p>
                           </div>
                         </div>
                       );
@@ -187,6 +258,41 @@ export default function ServiceDetailClient({ service, related }: ServiceDetailC
           </div>
         </section>
       )}
+
+      {/* ── Further reading & areas served ── */}
+      <section className={styles.linksSection}>
+        <div className="container">
+          <div className={styles.linksGrid}>
+            {relatedPosts.length > 0 && (
+              <div className={styles.linksBlock}>
+                <h2 className={styles.linksTitle}>Further Reading</h2>
+                <ul className={styles.linksList}>
+                  {relatedPosts.map((post) => (
+                    <li key={post.slug}>
+                      <Link href={`/blog/${post.slug}`}>{post.title}</Link>
+                      <span className={styles.linksMeta}>{post.readTime}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {areas.length > 0 && (
+              <div className={styles.linksBlock}>
+                <h2 className={styles.linksTitle}>{service.title} Across Bangalore</h2>
+                <p className={styles.linksIntro}>Local soil, bylaw and cost notes for some of the areas we work in:</p>
+                <ul className={styles.areaList}>
+                  {areas.map((area) => (
+                    <li key={area.slug}>
+                      <Link href={`/locations/${area.slug}`}>{area.name}</Link>
+                    </li>
+                  ))}
+                </ul>
+                <Link href="/locations" className={styles.linksAll}>All 76 Bangalore localities →</Link>
+              </div>
+            )}
+          </div>
+        </div>
+      </section>
 
       {/* ── Related Services ── */}
       <section className={styles.relatedSection}>
