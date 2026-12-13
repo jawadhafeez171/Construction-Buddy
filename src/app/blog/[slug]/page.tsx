@@ -25,7 +25,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       url: `/blog/${slug}`,
       images: [
         {
-          url: post.image || '/og-image.jpg',
+          url: post.image || '/og-share.jpg',
           width: 1200,
           height: 630,
           alt: post.title,
@@ -36,7 +36,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       card: 'summary_large_image',
       title: `${post.title} | Construction Buddy`,
       description: post.excerpt,
-      images: [post.image || '/og-image.jpg'],
+      images: [post.image || '/og-share.jpg'],
     },
     alternates: {
       canonical: `https://www.constructionbuddy.in/blog/${slug}`,

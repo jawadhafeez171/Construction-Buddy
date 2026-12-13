@@ -68,7 +68,7 @@ export const metadata: Metadata = {
     siteName: "Construction Buddy",
     images: [
       {
-        url: "/og-image.jpg",
+        url: "/og-share.jpg",
         width: 1200,
         height: 630,
         alt: "Construction Buddy - Luxury Home Construction and Architecture in Bangalore & Bengaluru",
@@ -81,7 +81,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Construction Buddy | Turnkey Home Builders & Construction Company in Bangalore",
     description: "Top-rated turnkey house construction company in Bangalore & Bengaluru. Architectural blueprints, BBMP/BDA plan sanctions, 3D BIM modeling, and luxury residential building with a 10-year warranty.",
-    images: ["/og-image.jpg"],
+    images: ["/og-share.jpg"],
   },
   verification: {
     google: '-n5GdoCgJBBozpVE4FJ-GaeIBPetlO43wGz60fpffyw',
@@ -165,7 +165,7 @@ const localBusinessJsonLd = {
   '@type': ['GeneralContractor', 'LocalBusiness'],
   name: 'Construction Buddy',
   image: [
-    'https://www.constructionbuddy.in/og-image.jpg',
+    'https://www.constructionbuddy.in/og-share.jpg',
     'https://www.constructionbuddy.in/logo.png',
   ],
   url: 'https://www.constructionbuddy.in',
