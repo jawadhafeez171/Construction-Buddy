@@ -20,6 +20,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title: post.title,
     description: post.excerpt,
     openGraph: {
+      siteName: 'Construction Buddy',
+      locale: 'en_IN',
+      type: 'article',
       title: `${post.title} | Construction Buddy`,
       description: post.excerpt,
       url: `/blog/${slug}`,

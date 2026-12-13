@@ -7,6 +7,9 @@ export const metadata: Metadata = {
   title: 'Turnkey Construction & Architectural Services in Bengaluru',
   description: 'Explore Construction Buddy\'s premium construction, architectural drafting, interior design, waterproofing, and BIM services in Bengaluru.',
   openGraph: {
+    siteName: 'Construction Buddy',
+    locale: 'en_IN',
+    type: 'website',
     title: 'Turnkey Construction & Architectural Services in Bengaluru | Construction Buddy',
     description: 'Explore Construction Buddy\'s premium construction, architectural drafting, interior design, waterproofing, and BIM services in Bengaluru.',
     url: '/services',

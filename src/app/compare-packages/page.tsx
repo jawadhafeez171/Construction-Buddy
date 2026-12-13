@@ -5,6 +5,9 @@ export const metadata: Metadata = {
   title: 'Compare Construction Packages & Specifications',
   description: 'Compare our home construction packages side-by-side. Inspect technical specifications for Standard, Premium, Luxury, Elite, Imperial, Royal Estate, and Palatial packages in Bengaluru.',
   openGraph: {
+    siteName: 'Construction Buddy',
+    locale: 'en_IN',
+    type: 'website',
     title: 'Compare Construction Packages & Specifications | Construction Buddy',
     description: 'Compare our home construction packages side-by-side. Inspect technical specifications for Standard, Premium, Luxury, Elite, Imperial, Royal Estate, and Palatial packages in Bengaluru.',
     url: '/compare-packages',

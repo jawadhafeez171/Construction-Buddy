@@ -5,6 +5,9 @@ export const metadata: Metadata = {
   title: 'Cost Calculator - Premium Construction Cost Estimator Bengaluru',
   description: 'Estimate your home construction cost in Bengaluru dynamically. Calculate estimates for standard and luxury packages based on plot dimensions (30x40, 40x60, 50x80) and floor counts.',
   openGraph: {
+    siteName: 'Construction Buddy',
+    locale: 'en_IN',
+    type: 'website',
     title: 'Cost Calculator - Premium Construction Cost Estimator Bengaluru | Construction Buddy',
     description: 'Estimate your home construction cost in Bengaluru dynamically. Calculate estimates for standard and luxury packages based on plot dimensions (30x40, 40x60, 50x80) and floor counts.',
     url: '/calculator',

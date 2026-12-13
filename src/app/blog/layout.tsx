@@ -6,6 +6,9 @@ export const metadata: Metadata = {
   title: 'Blog & Insights - Architecture & Home Construction',
   description: 'Expert construction guidance, cost tips, architectural trends, and industry insights from Bengaluru\'s premier builder.',
   openGraph: {
+    siteName: 'Construction Buddy',
+    locale: 'en_IN',
+    type: 'website',
     title: 'Blog & Insights - Architecture & Home Construction | Construction Buddy',
     description: 'Expert construction guidance, cost tips, architectural trends, and industry insights from Bengaluru\'s premier builder.',
     url: '/blog',

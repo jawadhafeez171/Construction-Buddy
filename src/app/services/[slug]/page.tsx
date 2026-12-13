@@ -20,6 +20,9 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     title: `${service.title} - Bengaluru Building Services`,
     description: service.description,
     openGraph: {
+      siteName: 'Construction Buddy',
+      locale: 'en_IN',
+      type: 'website',
       title: `${service.title} - Bengaluru Building Services | Construction Buddy`,
       description: service.description,
       url: `/services/${slug}`,

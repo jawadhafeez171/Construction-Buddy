@@ -146,7 +146,8 @@ export default function SiteFooter() {
         <div className={styles.glowTopRight} />
         <div className={styles.glowBottomLeft} />
 
-        <div className={styles.container}>
+        {/* data-nosnippet: stop Google using footer boilerplate as page snippets */}
+        <div className={styles.container} data-nosnippet="">
           {/* ── Option C: Typographic Directory (Collapsible 76 Localities at Top of Footer) ── */}
           <div className={styles.directorySection}>
             <div
@@ -475,7 +476,7 @@ export default function SiteFooter() {
                       className={styles.contactLink}
                     >
                       @construction_buddy1
-                    </a>
+                    </a>{' '}
                     <span style={{ display: 'block', fontSize: '0.78rem', color: '#7e91aa' }}>
                       Follow on Instagram
                     </span>
@@ -497,7 +498,7 @@ export default function SiteFooter() {
                       className={styles.contactLink}
                     >
                       @constructionbuddy-b3z
-                    </a>
+                    </a>{' '}
                     <span style={{ display: 'block', fontSize: '0.78rem', color: '#7e91aa' }}>
                       Watch on YouTube
                     </span>
