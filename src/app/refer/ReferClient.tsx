@@ -32,16 +32,18 @@ export default function ReferClient() {
     setIsSubmitting(true);
 
     try {
-      await fetch('/api/refer', {
+      const res = await fetch('/api/refer', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(formData),
       });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      setIsSubmitted(true);
     } catch (err) {
       console.error('Failed to register referral', err);
+      setErrorMessage('Could not submit your referral. Please try again or call us on +91 99028 00693.');
     } finally {
       setIsSubmitting(false);
-      setIsSubmitted(true);
     }
   };
 

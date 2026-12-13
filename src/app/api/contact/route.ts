@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { sendLead } from '@/lib/telegram';
 
 export async function POST(request: Request) {
   try {
@@ -12,15 +13,18 @@ export async function POST(request: Request) {
       );
     }
 
-    // In a production environment, this can be piped to an email service (Resend, SendGrid)
-    // or a webhook (Slack, Telegram, Google Sheets, or CRM).
-    console.log('[Inquiry Received]', {
-      name,
-      phone,
-      package: selectedPackage || 'Not specified',
-      area: area ? `${area} sqft` : 'Not specified',
-      cost: cost || 'Not specified',
-      receivedAt: new Date().toISOString(),
+    await sendLead({
+      title: 'New Inquiry',
+      emoji: '🏠',
+      tag: 'inquiry',
+      fields: {
+        Name: name,
+        Phone: phone,
+        Package: selectedPackage || 'Not specified',
+        Area: area ? `${area} sqft` : 'Not specified',
+        'Estimated cost': cost || 'Not specified',
+      },
+      whatsapp: [{ label: String(name).split(' ')[0], phone: String(phone) }],
     });
 
     return NextResponse.json({

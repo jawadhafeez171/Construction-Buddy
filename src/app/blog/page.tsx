@@ -18,6 +18,27 @@ const CATEGORY_GRADIENTS: Record<string, string> = {
 
 export default function BlogPage() {
   const [activeCategory, setActiveCategory] = useState('All');
+  const [newsletterEmail, setNewsletterEmail] = useState('');
+  const [newsletterStatus, setNewsletterStatus] = useState<'idle' | 'sending' | 'done' | 'error'>('idle');
+
+  const handleNewsletterSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!newsletterEmail.trim()) return;
+    setNewsletterStatus('sending');
+    try {
+      const res = await fetch('/api/newsletter', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: newsletterEmail.trim() }),
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      setNewsletterStatus('done');
+      setNewsletterEmail('');
+    } catch (err) {
+      console.error('Failed to subscribe', err);
+      setNewsletterStatus('error');
+    }
+  };
 
   const featured = blogPosts.find((p) => p.featured);
   const filtered = blogPosts.filter(
@@ -175,18 +196,31 @@ export default function BlogPage() {
             <p className={styles.newsletterDesc}>
               Get expert construction tips, cost breakdowns, and project updates delivered straight to your inbox.
             </p>
-            <form className={styles.newsletterForm} onSubmit={(e) => e.preventDefault()}>
+            <form className={styles.newsletterForm} onSubmit={handleNewsletterSubmit}>
               <input
                 type="email"
+                required
+                value={newsletterEmail}
+                onChange={(e) => setNewsletterEmail(e.target.value)}
                 placeholder="Enter your email address"
                 className={styles.newsletterInput}
                 aria-label="Email address for newsletter"
               />
-              <button type="submit" className={`btn btn-primary ${styles.newsletterBtn}`}>
-                Subscribe Free
+              <button
+                type="submit"
+                className={`btn btn-primary ${styles.newsletterBtn}`}
+                disabled={newsletterStatus === 'sending'}
+              >
+                {newsletterStatus === 'sending' ? 'Subscribing…' : 'Subscribe Free'}
               </button>
             </form>
-            <p className={styles.newsletterHint}>No spam. Unsubscribe at any time.</p>
+            <p className={styles.newsletterHint} role="status">
+              {newsletterStatus === 'done'
+                ? "You're subscribed. Thanks for joining!"
+                : newsletterStatus === 'error'
+                  ? 'Something went wrong. Please try again.'
+                  : 'No spam. Unsubscribe at any time.'}
+            </p>
           </div>
         </section>
       </div>

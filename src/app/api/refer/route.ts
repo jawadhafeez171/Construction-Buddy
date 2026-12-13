@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { sendLead } from '@/lib/telegram';
 
 export async function POST(request: Request) {
   try {
@@ -12,14 +13,23 @@ export async function POST(request: Request) {
       );
     }
 
-    // In a production environment, this can be piped to an email service or CRM webhook.
-    console.log('[Referral Registered]', {
-      referrer: { name: yourName, contact: yourContact },
-      referee: { name: friendName, contact: friendContact },
-      buildType,
-      plotSize,
-      notes: notes || 'None',
-      receivedAt: new Date().toISOString(),
+    await sendLead({
+      title: 'New Referral',
+      emoji: '🤝',
+      tag: 'referral',
+      fields: {
+        'Referred by': yourName,
+        'Referrer contact': yourContact,
+        'Friend name': friendName,
+        'Friend contact': friendContact,
+        'Build type': buildType,
+        'Plot size': plotSize,
+        Notes: notes || 'None',
+      },
+      whatsapp: [
+        { label: `friend (${String(friendName).split(' ')[0]})`, phone: String(friendContact) },
+        { label: `referrer (${String(yourName).split(' ')[0]})`, phone: String(yourContact) },
+      ],
     });
 
     return NextResponse.json({
